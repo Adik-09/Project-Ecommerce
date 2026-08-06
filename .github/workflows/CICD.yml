@@ -5,7 +5,7 @@ on:
     branches: [main]
     
 env:
-  DOCKER_REGISTRY: "adik09/ecommerce" 
+  DOCKER_REGISTRY: "adik09" 
 
 jobs:
   frontend_testing: 
