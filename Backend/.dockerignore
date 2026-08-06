@@ -1,0 +1,14 @@
+ecommerce_env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.sqlite3
+.git/
+.gitignore
+.env
+media/
+staticfiles/
