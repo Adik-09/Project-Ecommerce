@@ -26,6 +26,27 @@ jobs:
   
   backend_testing:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: my_test_db
+          POSTGRES_USER: db_admin
+          POSTGRES_PASSWORD: db_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DJANGO_SECRET_KEY: "dummy-key-for-testing-only"
+      DB_NAME: "my_test_db"
+      DB_USER: "db_admin"
+      DB_PASSWORD: "db_password"
+      DB_HOST: "localhost"
+
     steps:
       - uses: actions/checkout@v4
 
